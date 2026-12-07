@@ -344,10 +344,9 @@ textarea.input { height: auto; padding: 14px 16px; }
 .demo-pill.tuck { transform: translateY(140%); opacity: 0; pointer-events: none; }
 .demo-pill button { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 
-/* cursor */
-.cursor { position: fixed; z-index: 200; top: 0; left: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--gold-2); pointer-events: none; mix-blend-mode: difference; transform: translate(-50%,-50%); transition: width .35s var(--ease), height .35s var(--ease), background .35s; }
-.cursor.big { width: 64px; height: 64px; background: rgba(234,210,160,.9); }
-@media (hover: none) { .cursor { display: none; } }
+/* cursor smoke */
+.smoke { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 200; pointer-events: none; filter: blur(12px); }
+@media (hover: none) { .smoke { display: none; } }
 
 /* loader */
 .loader { position: fixed; inset: 0; z-index: 300; background: var(--ink); display: grid; place-items: center; animation: loaderOut .8s 3.5s var(--ease) forwards; }

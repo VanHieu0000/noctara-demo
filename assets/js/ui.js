@@ -104,7 +104,7 @@ function overlays() {
   </div>
   <div class="toast-stack" id="toasts"></div>
   <div class="demo-pill"><b>Demo store</b> test payments only <button id="resetDemo">reset</button></div>
-  <div class="cursor" id="cursor"></div>`;
+  <canvas class="smoke" id="smoke" aria-hidden="true"></canvas>`;
 }
 
 // ---------- toasts ----------
@@ -224,12 +224,48 @@ export function initMotion() {
   addEventListener('load', () => ScrollTrigger.refresh());
 }
 
+// soft gold smoke that drifts after the mouse (no visible pointer dot)
 function initCursor() {
-  const c = $('#cursor'); if (!c || matchMedia('(hover: none)').matches) return;
-  let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y;
-  addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; });
-  (function loop() { cx += (x - cx) * 0.2; cy += (y - cy) * 0.2; c.style.transform = `translate(${cx}px, ${cy}px) translate(-50%,-50%)`; requestAnimationFrame(loop); })();
-  document.addEventListener('pointerover', e => c.classList.toggle('big', !!e.target.closest('.style-card, .gallery figure, .film-mask')));
+  const cv = $('#smoke');
+  if (!cv || matchMedia('(hover: none)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) { cv?.remove(); return; }
+  const ctx = cv.getContext('2d');
+  const SCALE = 0.5; // draw at half resolution, CSS blur hides it
+  const fit = () => { cv.width = innerWidth * SCALE; cv.height = innerHeight * SCALE; };
+  fit(); addEventListener('resize', fit);
+  const puffs = [];
+  let lx = null, ly = null, running = false;
+  addEventListener('pointermove', e => {
+    const x = e.clientX * SCALE, y = e.clientY * SCALE;
+    if (lx === null) { lx = x; ly = y; }
+    const dist = Math.hypot(x - lx, y - ly);
+    const steps = Math.min(6, Math.floor(dist / 6));
+    for (let i = 0; i < steps; i++) {
+      const t = i / steps;
+      puffs.push({
+        x: lx + (x - lx) * t, y: ly + (y - ly) * t,
+        vx: (x - lx) * 0.012 + (Math.random() - 0.5) * 0.25, vy: (y - ly) * 0.012 - 0.12 - Math.random() * 0.15,
+        r: 12 + Math.random() * 10, grow: 0.45 + Math.random() * 0.35, life: 0, max: 90 + Math.random() * 60,
+        hue: Math.random() < 0.5 ? '234,210,160' : '201,169,110',
+      });
+    }
+    if (puffs.length > 160) puffs.splice(0, puffs.length - 160);
+    lx = x; ly = y;
+    if (!running) { running = true; requestAnimationFrame(loop); }
+  }, { passive: true });
+  function loop() {
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    for (let i = puffs.length - 1; i >= 0; i--) {
+      const p = puffs[i];
+      p.life++; p.x += p.vx; p.y += p.vy; p.vx *= 0.985; p.vy *= 0.985; p.r += p.grow;
+      const k = p.life / p.max;
+      if (k >= 1) { puffs.splice(i, 1); continue; }
+      const a = 0.16 * Math.sin(Math.PI * Math.min(1, k * 1.4)) * (1 - k);
+      const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+      g.addColorStop(0, `rgba(${p.hue},${a})`); g.addColorStop(1, `rgba(${p.hue},0)`);
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+    }
+    if (puffs.length) requestAnimationFrame(loop); else running = false;
+  }
 }
 
 // ---------- boot ----------
