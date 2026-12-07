@@ -50,7 +50,7 @@ function render() {
     animatePrice(p.total);
   }
   ring?.set({ style: cfg.style, shape: cfg.shape, carat: +cfg.carat });
-  ring?.setMetal(METALS[cfg.metal].color);
+  ring?.setMetal(cfg.metal);
   renderThumbs();
   history.replaceState(null, '', `?style=${cfg.style}&shape=${cfg.shape}&carat=${cfg.carat}`);
 }

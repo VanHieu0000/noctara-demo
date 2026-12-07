@@ -22,7 +22,7 @@ $('#hTrack').innerHTML = Object.entries(STYLES).map(([k, s], i) => `
 let teaser;
 const teaserMetal = m => {
   document.querySelectorAll('#teaserSwatches .swatch').forEach(b => b.classList.toggle('on', b.dataset.m === m));
-  teaser?.setMetal(METALS[m].color);
+  teaser?.setMetal(m);
   $('#teaserPrice').textContent = money(priceRing({ style: 'solitaire', metal: m, shape: 'round', carat: '1', birthstones: [], engraving: '' }).total);
 };
 $('#teaserSwatches').innerHTML = Object.entries(METALS).map(([k, m]) => `<button class="swatch" data-m="${k}"><i style="background:${m.color}"></i>${esc(m.name)}</button>`).join('');
@@ -83,7 +83,7 @@ function boot() {
   setTimeout(start3D, 60);
   function start3D() {
   try {
-    const hero = createRing($('#hero3d'), { offsetX: desktop ? 2.3 : 0, offsetY: desktop ? 0.75 : 1.45, distance: desktop ? 8.4 : 13, style: 'halo', shape: 'oval', carat: 1.5, metal: METALS['yellow-18k'].color });
+    const hero = createRing($('#hero3d'), { offsetX: desktop ? 2.75 : 0, offsetY: desktop ? 0.9 : 1.95, distance: desktop ? 10.5 : 15, style: 'halo', shape: 'oval', carat: 1.5, metal: 'yellow-18k' });
     teaser = createRing($('#teaser3d'), { distance: 7.2, offsetY: -0.2, style: 'solitaire', shape: 'round', carat: 1, dust: false, draggable: true, spin: 0.35 });
     teaserMetal('yellow-18k');
     if (gsap && ScrollTrigger) ScrollTrigger.create({ trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true, onUpdate: s => hero.setScroll(s.progress) });
