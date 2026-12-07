@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo credits - NOCTARA demo</title>
+<meta name="theme-color" content="#0b0a09">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="module">
+  import { mountLayout } from './assets/js/ui.js';
+  mountLayout();
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const list = await (await fetch('assets/credits.json')).json();
+  document.getElementById('credits').innerHTML = list.map(c =>
+    `<li><b style="color:var(--text)">${esc(c.file)}</b> &mdash; "${esc(c.title)}" by ${esc(c.artist || 'unknown')}, ${esc(c.license)}, <a href="${esc(c.page)}" target="_blank" rel="noopener">source</a>. Resized / trimmed for web.</li>`).join('');
+</script>
+</head>
+<body>
+<main class="page wrap" style="max-width:1000px">
+  <p class="crumbs"><a href="index.html">Home</a> / Credits</p>
+  <h1 class="display h2">Photo &amp; video <em>credits</em></h1>
+  <p class="lead">NOCTARA is a fictional demo brand. All photos and videos come from Wikimedia Commons under free licences. Thank you to the photographers and jewellers below. The rings shown are their work, not ours.</p>
+  <ul class="credits" id="credits" style="list-style:none;padding:0;margin:40px 0 120px"></ul>
+</main>
+</body>
+</html>

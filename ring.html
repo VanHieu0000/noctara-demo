@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Design your ring - NOCTARA</title>
+<meta name="description" content="Build your engagement ring in 3D: setting, diamond shape, carat, metal, hidden birthstones and engraving. Live price.">
+<meta name="theme-color" content="#0b0a09">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script type="module" src="assets/js/builder.js"></script>
+</head>
+<body>
+<main class="page">
+  <div class="builder">
+    <div class="builder-view" id="view">
+      <canvas id="ring3d" aria-label="3D view of your ring. Drag to turn."></canvas>
+      <div class="photo-view" id="photoView"><img id="photoImg" alt=""></div>
+      <div class="thumbs" id="thumbs"></div>
+      <div class="view-meta">
+        <div><p class="eyebrow" id="vStyle">Solitaire</p><h1 class="display" id="vTitle">Your ring</h1></div>
+        <span class="hint" id="dragHint">Drag to turn &harr;</span>
+      </div>
+    </div>
+
+    <div class="builder-form">
+      <p class="crumbs"><a href="index.html">Home</a> / Design a ring</p>
+      <h2 class="display h3" style="margin:0 0 6px" data-split data-now>Design your ring</h2>
+      <p class="muted" style="margin:0">Made to order in 6 weeks. Free insured UK delivery.</p>
+
+      <div class="opt"><div class="opt-head"><h4>1. Setting</h4><span id="oStyle"></span></div><div class="opt-grid" id="gStyle"></div></div>
+      <div class="opt"><div class="opt-head"><h4>2. Diamond shape</h4><span id="oShape"></span></div><div class="opt-grid" id="gShape"></div></div>
+      <div class="opt"><div class="opt-head"><h4>3. Carat</h4><span id="oCarat"></span></div><div class="carat-row" id="gCarat"></div><p class="hint" style="margin:12px 0 0">Lab-grown, D-F colour, VS1+ clarity, IGI certified.</p></div>
+      <div class="opt"><div class="opt-head"><h4>4. Metal</h4><span id="oMetal"></span></div><div class="swatches" id="gMetal"></div></div>
+      <div class="opt"><div class="opt-head"><h4>5. Ring size</h4><span id="oSize"></span></div>
+        <select class="input" id="gSize" aria-label="Ring size" style="max-width:220px"></select>
+        <p class="hint" style="margin:10px 0 0">Not sure? Pick your best guess. One free resize within 60 days.</p></div>
+      <div class="opt"><div class="opt-head"><h4>6. Hidden birthstones</h4><span id="oStones">None</span></div>
+        <p class="hint" style="margin:-6px 0 14px">Set under the stone, only you know they are there. &pound;100 each, up to 4.</p>
+        <div class="stones" id="gStones"></div></div>
+      <div class="opt" style="border-bottom:0"><div class="opt-head"><h4>7. Engraving</h4><span id="oEng">&pound;30</span></div>
+        <input class="input" id="gEng" maxlength="15" placeholder="e.g. Always, J & M 2026" aria-label="Engraving text">
+        <p class="hint" style="margin:10px 0 0"><span id="engLeft">15</span> characters left. Letters, numbers, &amp; . , ' + -</p><p class="err" id="engErr"></p></div>
+
+      <div class="sum">
+        <details><summary class="link" style="cursor:pointer;list-style:none">Price breakdown</summary><div class="breakdown" id="breakdown" style="margin-top:14px"></div></details>
+        <div style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap">
+          <div><span class="muted" style="font-size:12px;letter-spacing:.2em;text-transform:uppercase">Your price</span><div class="price-live" id="price">&pound;0</div></div>
+          <button class="btn" id="addBtn">Add to bag <span class="arrow">&rarr;</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

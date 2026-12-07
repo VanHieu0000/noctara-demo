@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NOCTARA - Lab-grown diamond engagement rings, made to order</title>
+<meta name="description" content="Made-to-order engagement rings with lab-grown diamonds. Design your ring in 3D, pay securely with Stripe or PayPal, follow it from bench to box.">
+<meta name="theme-color" content="#0b0a09">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/video/hero.jpg">
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script type="module" src="assets/js/home.js"></script>
+</head>
+<body>
+<div class="loader" id="loader"><div class="mark">NOCTARA</div><i class="bar" id="loadBar"></i></div>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-media"><video id="heroVideo" src="assets/video/hero.mp4" poster="assets/video/hero.jpg" autoplay muted loop playsinline preload="auto"></video></div>
+    <canvas id="hero3d" aria-hidden="true"></canvas>
+    <div class="hero-copy">
+      <div>
+        <p class="eyebrow" data-fade="0.2">Lab-grown diamonds &middot; Made to order in London</p>
+        <h1 class="display h1" data-split data-now data-delay="0.15">Light,<br><em>grown slowly.</em></h1>
+      </div>
+      <div class="hero-side" data-fade="0.6">
+        <p>Every NOCTARA ring is drawn, cast and set for one hand only. Choose the stone, the metal, the hidden details. We do the rest by hand.</p>
+        <div style="display:flex;gap:14px;flex-wrap:wrap">
+          <a class="btn" href="ring.html">Design your ring <span class="arrow">&rarr;</span></a>
+          <a class="btn ghost" href="#collections">Explore</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-meta">EST. 2026 &mdash; 51.5072&deg; N, 0.1276&deg; W</div>
+    <span class="scroll-cue"></span>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track">
+    <span>Solitaire</span><span>Hidden Halo</span><span>Toi et Moi</span><span>Trilogy</span><span>Bezel</span><span>Halo</span>
+    <span>Solitaire</span><span>Hidden Halo</span><span>Toi et Moi</span><span>Trilogy</span><span>Bezel</span><span>Halo</span>
+  </div></div>
+
+  <!-- MANIFESTO -->
+  <section class="sec wrap light" id="atelier">
+    <div class="manifesto-grid">
+      <div class="manifesto-aside">
+        <p class="eyebrow">The atelier</p>
+        <figure><img src="assets/img/ring-mexico.jpg" alt="Rose gold solitaire with a round diamond" loading="lazy" data-zoom></figure>
+        <figure><img src="assets/img/ring-hand6.jpg" alt="Platinum solitaire on a hand" loading="lazy" data-zoom></figure>
+      </div>
+      <div>
+        <p class="manifesto" id="manifesto">A diamond grown in light is still a diamond. Same carbon, same fire, same hardness. What changes is the story: no mine, no guesswork, and more of your budget in the stone you actually see.</p>
+        <div class="stats">
+          <div class="stat"><b data-count="100">0</b><span>% traceable stones</span></div>
+          <div class="stat"><b data-count="6">0</b><span>weeks bench to box</span></div>
+          <div class="stat"><b data-count="40">0</b><span>% more carat per pound</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLLECTIONS (horizontal) -->
+  <section class="sec" id="collections" style="padding-bottom:0">
+    <div class="sec-head wrap">
+      <div><p class="eyebrow">Collections</p><h2 class="display h2" data-split>Six silhouettes,<br><em>endless versions.</em></h2></div>
+      <p class="lead" data-fade>Start from a setting you love. Change the stone shape, carat, metal, hidden birthstones and engraving. The price updates as you go.</p>
+    </div>
+    <div class="hscroll" id="hscroll"><div class="hscroll-track" id="hTrack"></div></div>
+    <div class="progress-bar"><i id="hProg"></i></div>
+  </section>
+
+  <!-- BUILDER TEASER -->
+  <section class="sec wrap">
+    <div class="builder-teaser">
+      <div class="ring-stage" data-fade><span class="orbit"></span><canvas id="teaser3d" aria-label="3D ring preview"></canvas></div>
+      <div>
+        <p class="eyebrow">Design in 3D</p>
+        <h2 class="display h2" data-split>Turn it.<br><em>Try every metal.</em></h2>
+        <p class="lead" style="margin:28px 0 34px" data-fade>Drag the ring, switch the metal, watch the light move through the stone. When it feels right, it goes straight to your bag at a price checked twice.</p>
+        <div class="swatches" id="teaserSwatches" data-fade></div>
+        <div style="display:flex;align-items:center;gap:30px;margin-top:40px;flex-wrap:wrap" data-fade>
+          <div><span class="muted" style="font-size:12px;letter-spacing:.2em;text-transform:uppercase">From</span><div class="price-live" id="teaserPrice">&pound;2,400</div></div>
+          <a class="btn" href="ring.html">Open the ring builder <span class="arrow">&rarr;</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILM: LAB GROWN -->
+  <section class="film" id="film">
+    <div class="film-mask" id="filmMask"><video src="assets/video/grow.mp4" poster="assets/video/grow.jpg" autoplay muted loop playsinline preload="metadata"></video></div>
+    <div class="film-copy">
+      <p class="eyebrow">Inside the reactor</p>
+      <h2 class="display h2" data-split>Grown atom by atom<br><em>at 3,000&deg;C.</em></h2>
+      <p class="lead" style="color:#d8cfc1" data-fade>Carbon gas, microwave plasma, a tiny diamond seed. Over weeks, layer on layer, a crystal forms that no lab test can tell apart from a mined one.</p>
+    </div>
+  </section>
+
+  <!-- CRAFT -->
+  <section class="sec wrap" id="craft">
+    <div class="craft">
+      <div class="c-copy">
+        <p class="eyebrow">By hand</p>
+        <h2 class="display h2" data-split>Six weeks,<br><em>four pairs of hands.</em></h2>
+        <ol class="steps">
+          <li><div><b>Drawing</b><span class="muted">Your choices become a CAD model, sent to you for a yes.</span></div></li>
+          <li><div><b>Casting</b><span class="muted">Recycled gold or platinum, cast and hand-finished.</span></div></li>
+          <li><div><b>Setting</b><span class="muted">The stone is set under the microscope, prong by prong.</span></div></li>
+          <li><div><b>Polishing</b><span class="muted">Engraving, hidden birthstones, final mirror polish, then the box.</span></div></li>
+        </ol>
+      </div>
+      <div class="c-media">
+        <figure class="wide"><video src="assets/video/craft.mp4" poster="assets/video/craft.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption>Soldering, bench 02</figcaption></figure>
+        <div class="pair">
+          <figure><img src="assets/img/cutter-amsterdam.jpg" alt="Diamond cutter at work" loading="lazy" data-zoom><figcaption>Cutting</figcaption></figure>
+          <figure><img src="assets/img/ring-harrogate.jpg" alt="Inside of a platinum ring" loading="lazy" data-zoom><figcaption>Finishing</figcaption></figure>
+        </div>
+        <figure class="tall"><img src="assets/img/cutter-bw.jpg" alt="Diamond polishers at work, 1950s" loading="lazy" data-zoom><figcaption>A craft with a long memory</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIAMONDS (Nivoda-style feed) -->
+  <section class="sec wrap light" id="diamonds">
+    <div class="sec-head">
+      <div><p class="eyebrow">Loose diamonds</p><h2 class="display h2" data-split>Pick the exact<br><em>stone.</em></h2></div>
+      <p class="lead" data-fade>Certified lab-grown diamonds from our supplier feed. Filter by shape and carat, then set your favourite into any ring.</p>
+    </div>
+    <div class="filters" id="dFilters"></div>
+    <div class="d-grid" id="dGrid"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap">
+      <p class="feed-note"><span class="pulse"></span><span id="dCount">Live stock</span> &middot; demo data in the shape of a Nivoda API feed</p>
+      <button class="btn dark small" id="dMore" style="margin-top:26px">Show more</button>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="sec wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Worn</p><h2 class="display h2" data-split>Made for<br><em>every day after.</em></h2></div>
+      <a class="link" href="ring.html" data-fade>Start yours &rarr;</a>
+    </div>
+    <div class="gallery" data-stagger>
+      <figure class="g1"><img src="assets/img/ring-mexico2.jpg" alt="Solitaire with a pave band" loading="lazy"></figure>
+      <figure class="g2"><img src="assets/img/ring-hand4.jpg" alt="Delicate solitaire on a hand" loading="lazy"></figure>
+      <figure class="g3"><img src="assets/img/ring-vintage.jpg" alt="Diamond ring with marquise side stones" loading="lazy"></figure>
+      <figure class="g4"><img src="assets/img/ring-teal.jpg" alt="Teal sapphire ring with a stacked band" loading="lazy"></figure>
+      <figure class="g5"><img src="assets/img/diamond-round.jpg" alt="Round brilliant diamond" loading="lazy"></figure>
+      <figure class="g6"><img src="assets/img/ring-adastra.jpg" alt="Gold band with small diamonds" loading="lazy"></figure>
+      <figure class="g7"><img src="assets/img/diamond-asscher.jpg" alt="Asscher cut diamond" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="sec reviews" style="padding-top:0">
+    <div class="wrap sec-head"><div><p class="eyebrow">Kind words</p><h2 class="display h3" data-split>4.9 out of 5 from 1,200+ couples</h2></div></div>
+    <div class="rev-track" id="revTrack"></div>
+  </section>
+
+  <!-- UNDER THE HOOD -->
+  <section class="sec wrap" id="hood" style="border-top:1px solid var(--line)">
+    <div class="sec-head">
+      <div><p class="eyebrow">Under the hood</p><h2 class="display h2" data-split>Beautiful outside,<br><em>strict inside.</em></h2></div>
+      <p class="lead" data-fade>This demo runs in your browser. The real Node.js API in <b>/server</b> follows the same rules, with automated tests for each one.</p>
+    </div>
+    <div class="hood" data-stagger>
+      <div class="hood-card"><span class="k">01 / ACCOUNTS</span><h4>Email, password and Google login</h4><p>Supabase Auth with hashed passwords, Google OAuth, session tokens checked on every API call. Row Level Security in Postgres.</p></div>
+      <div class="hood-card"><span class="k">02 / PRICE</span><h4>Price is re-checked on the server</h4><p>One shared price file for page and server. The browser cannot send its own price, so nobody can edit &pound;2,400 into &pound;1.</p></div>
+      <div class="hood-card"><span class="k">03 / PAYMENT</span><h4>Stripe and PayPal, verified</h4><p>Orders turn "paid" only from a signed Stripe webhook or a server PayPal capture with matching amount. Duplicate events are ignored.</p></div>
+      <div class="hood-card"><span class="k">04 / ADMIN</span><h4>Orders, status, customers</h4><p>Admin role checked on the server. Unpaid orders cannot be marked paid by hand. Customers only see their own orders.</p></div>
+    </div>
+    <div class="flow" data-fade><span>Bag</span><i>&rarr;</i><span>Login</span><i>&rarr;</i><span>Server price</span><i>&rarr;</i><span>Stripe / PayPal</span><i>&rarr;</i><span>Signed webhook</span><i>&rarr;</i><span>Order paid</span><i>&rarr;</i><span>Email</span><i>&rarr;</i><span>My orders</span></div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec wrap light" id="faq">
+    <div class="sec-head"><div><p class="eyebrow">Questions</p><h2 class="display h2" data-split>Before you<br><em>ask.</em></h2></div></div>
+    <div class="faq" data-stagger>
+      <details><summary>Are lab-grown diamonds real diamonds?</summary><p>Yes. They are pure carbon with the same crystal structure, hardness and fire as mined diamonds. Every centre stone comes with an IGI or GIA certificate.</p></details>
+      <details><summary>How long does my ring take?</summary><p>Around six weeks from your order. You see and approve a 3D drawing first, then we cast, set and polish it by hand.</p></details>
+      <details><summary>How do I pay?</summary><p>By card through Stripe, or with PayPal. Card details never touch our servers. You get an email as soon as payment is confirmed.</p></details>
+      <details><summary>Can I track my order?</summary><p>Yes. Log in and open My account. Each order shows its stage: paid, in production, shipped, delivered.</p></details>
+      <details><summary>What if it does not fit?</summary><p>One free resize within 60 days, and lifetime cleaning and prong checks.</p></details>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <img src="assets/img/ring-vintage.jpg" alt="" data-parallax="8" loading="lazy">
+    <div class="inner">
+      <p class="eyebrow">Your turn</p>
+      <h2 class="display h1" data-split>Make it<br><em>yours.</em></h2>
+      <a class="btn" href="ring.html" data-fade>Design your ring <span class="arrow">&rarr;</span></a>
+    </div>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Checkout - NOCTARA</title>
+<meta name="theme-color" content="#0b0a09">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script type="module" src="assets/js/checkout.js"></script>
+</head>
+<body>
+<main class="page">
+  <div class="page-head">
+    <div><p class="crumbs"><a href="index.html">Home</a> / <a href="ring.html">Design</a> / Checkout</p><h1 class="display h2" data-split data-now>Checkout</h1></div>
+    <p class="muted" style="margin:0;display:flex;gap:10px;align-items:center"><span id="lockIcon"></span>Secure payment by Stripe or PayPal</p>
+  </div>
+  <div id="checkoutRoot"></div>
+</main>
+
+<div class="modal paysheet" id="paySheet" role="dialog" aria-modal="true"><div class="modal-card" id="payCard" style="position:relative"></div></div>
+</body>
+</html>
